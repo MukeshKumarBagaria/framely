@@ -1,0 +1,421 @@
+{
+  "schema": 1,
+  "meta": {
+    "name": "PF-000043",
+    "occasion": [
+      "birthday",
+      "girlfriend",
+      "wife",
+      "friend"
+    ]
+  },
+  "canvas": {
+    "widthMm": 210,
+    "heightMm": 297,
+    "dpi": 300,
+    "bleedMm": 3,
+    "widthPx": 2480,
+    "heightPx": 3508,
+    "background": "#0F0B07"
+  },
+  "inputs": {
+    "photos": {
+      "min": 9,
+      "max": 9
+    },
+    "fields": [
+      {
+        "key": "message",
+        "label": "Message",
+        "type": "text",
+        "maxLen": 240,
+        "required": false,
+        "default": "❤️ On your special day,\nI promise\nI will always stand\nwith u even if the\nwhole world is\nagainst u.\nAlways there for u in\nyour bad and\ngood times."
+      },
+      {
+        "key": "message2",
+        "label": "Second message",
+        "type": "text",
+        "maxLen": 90,
+        "required": false,
+        "default": "🎂 Happy Birthday\nYou're my happiness\nMy smile..."
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "table",
+      "type": "image",
+      "label": "Wooden table",
+      "role": "sticker",
+      "src": "/templates/PF-000043/assets/wood-table.png",
+      "x": 0,
+      "y": 3208,
+      "w": 2480,
+      "h": 300,
+      "locked": true
+    },
+    {
+      "id": "wreath",
+      "type": "image",
+      "label": "Floral wreath",
+      "role": "sticker",
+      "src": "/templates/PF-000043/assets/floral-wreath.png",
+      "x": -6,
+      "y": 24,
+      "w": 1224,
+      "h": 1136,
+      "locked": true
+    },
+    {
+      "id": "vines",
+      "type": "image",
+      "label": "Vines and lamps",
+      "role": "sticker",
+      "src": "/templates/PF-000043/assets/vines-lamps.png",
+      "x": 1102,
+      "y": -16,
+      "w": 1390,
+      "h": 932,
+      "locked": true
+    },
+    {
+      "id": "p1",
+      "type": "photoSlot",
+      "label": "Photo 1",
+      "x": 835,
+      "y": 1171,
+      "w": 430,
+      "h": 602,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p2",
+      "type": "photoSlot",
+      "label": "Photo 2",
+      "x": 1297,
+      "y": 923,
+      "w": 582,
+      "h": 740,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p3",
+      "type": "photoSlot",
+      "label": "Photo 3",
+      "x": 2003,
+      "y": 1359,
+      "w": 410,
+      "h": 548,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p4",
+      "type": "photoSlot",
+      "label": "Photo 4",
+      "x": 753,
+      "y": 1909,
+      "w": 422,
+      "h": 598,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p5",
+      "type": "photoSlot",
+      "label": "Photo 5",
+      "x": 1199,
+      "y": 1805,
+      "w": 336,
+      "h": 466,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p6",
+      "type": "photoSlot",
+      "label": "Photo 6",
+      "x": 1561,
+      "y": 1705,
+      "w": 422,
+      "h": 600,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p7",
+      "type": "photoSlot",
+      "label": "Photo 7",
+      "x": 2011,
+      "y": 1939,
+      "w": 412,
+      "h": 622,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p8",
+      "type": "photoSlot",
+      "label": "Photo 8",
+      "x": 1349,
+      "y": 2337,
+      "w": 616,
+      "h": 346,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p9",
+      "type": "photoSlot",
+      "label": "Photo 9",
+      "x": 241,
+      "y": 2499,
+      "w": 482,
+      "h": 660,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "bouquet",
+      "type": "image",
+      "label": "Rose bouquet",
+      "role": "sticker",
+      "src": "/templates/PF-000043/assets/rose-bouquet.png",
+      "x": 4,
+      "y": 2922,
+      "w": 690,
+      "h": 610,
+      "locked": true
+    },
+    {
+      "id": "gift",
+      "type": "image",
+      "label": "Gift box",
+      "role": "sticker",
+      "src": "/templates/PF-000043/assets/gift.png",
+      "x": 744,
+      "y": 3200,
+      "w": 216,
+      "h": 264,
+      "locked": true
+    },
+    {
+      "id": "happy-birthday",
+      "type": "image",
+      "label": "Happy Birthday",
+      "role": "sticker",
+      "src": "/templates/PF-000043/assets/happy-birthday.png",
+      "x": 900,
+      "y": 2676,
+      "w": 1416,
+      "h": 804,
+      "locked": true
+    },
+    {
+      "id": "cal-month",
+      "type": "calendar",
+      "label": "Month",
+      "variant": "month",
+      "x": 306,
+      "y": 276,
+      "w": 400,
+      "h": 140,
+      "titleAlign": "right",
+      "year": 2026,
+      "month": 4,
+      "highlightDay": 24,
+      "font": "Tinos",
+      "titleFont": "Lora",
+      "titleWeight": 400,
+      "headerWeight": 700,
+      "weight": 700,
+      "color": "#F7F3EC",
+      "titleColor": "#F7F3EC",
+      "headerColor": "#F7F3EC",
+      "heartColor": "#D81E2C",
+      "highlightTextColor": "#FFFFFF",
+      "titleSizePx": 80,
+      "headerSizePx": 42,
+      "cellSizePx": 62,
+      "titleItalic": true
+    },
+    {
+      "id": "cal-year",
+      "type": "calendar",
+      "label": "Year",
+      "variant": "year",
+      "x": 730,
+      "y": 276,
+      "w": 400,
+      "h": 140,
+      "titleAlign": "left",
+      "year": 2026,
+      "month": 4,
+      "highlightDay": 24,
+      "font": "Tinos",
+      "titleFont": "Lora",
+      "titleWeight": 400,
+      "headerWeight": 700,
+      "weight": 700,
+      "color": "#F7F3EC",
+      "titleColor": "#F7F3EC",
+      "headerColor": "#F7F3EC",
+      "heartColor": "#D81E2C",
+      "highlightTextColor": "#FFFFFF",
+      "titleSizePx": 80,
+      "headerSizePx": 42,
+      "cellSizePx": 62,
+      "titleItalic": true
+    },
+    {
+      "id": "calendar",
+      "type": "calendar",
+      "label": "Calendar",
+      "variant": "grid",
+      "x": 292.2,
+      "y": 417,
+      "w": 809.9,
+      "h": 493,
+      "showTitle": false,
+      "headerBandPx": 53,
+      "weekStart": "monday",
+      "weekdayLabels": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
+      "sundayColor": "#D5232B",
+      "sundayHeaderOnly": true,
+      "highlightStyle": "heartShape",
+      "highlightSizePx": 112,
+      "year": 2026,
+      "month": 4,
+      "highlightDay": 24,
+      "font": "Tinos",
+      "titleFont": "Lora",
+      "titleWeight": 400,
+      "headerWeight": 700,
+      "weight": 700,
+      "color": "#F7F3EC",
+      "titleColor": "#F7F3EC",
+      "headerColor": "#F7F3EC",
+      "heartColor": "#D81E2C",
+      "highlightTextColor": "#FFFFFF",
+      "titleSizePx": 80,
+      "headerSizePx": 42,
+      "cellSizePx": 62
+    },
+    {
+      "type": "text",
+      "maxLines": 9,
+      "lineHeight": 1.324,
+      "autoFit": true,
+      "weight": 400,
+      "italic": true,
+      "align": "center",
+      "font": "Lora",
+      "color": "#F7F3EC",
+      "id": "message",
+      "binds": "message",
+      "label": "Message",
+      "x": 24,
+      "y": 1146,
+      "w": 800,
+      "sizePx": 68
+    },
+    {
+      "id": "divider-1",
+      "type": "image",
+      "label": "Heart divider 1",
+      "role": "sticker",
+      "src": "/templates/PF-000043/assets/heart-divider.png",
+      "x": 140,
+      "y": 1966,
+      "w": 536,
+      "h": 72,
+      "locked": true
+    },
+    {
+      "type": "text",
+      "maxLines": 3,
+      "lineHeight": 1.324,
+      "autoFit": true,
+      "weight": 400,
+      "italic": true,
+      "align": "center",
+      "font": "Lora",
+      "color": "#F7F3EC",
+      "id": "message2",
+      "binds": "message2",
+      "label": "Second message",
+      "x": 20,
+      "y": 2062,
+      "w": 780,
+      "sizePx": 68
+    },
+    {
+      "id": "divider-2",
+      "type": "image",
+      "label": "Heart divider 2",
+      "role": "sticker",
+      "src": "/templates/PF-000043/assets/heart-divider.png",
+      "x": 124,
+      "y": 2354,
+      "w": 536,
+      "h": 72,
+      "locked": true
+    }
+  ]
+}
