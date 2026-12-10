@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "meta": {
+    "name": "PF-000044",
+    "occasion": [
+      "birthday",
+      "girlfriend",
+      "friend",
+      "wife"
+    ]
+  },
+  "canvas": {
+    "widthMm": 210,
+    "heightMm": 297,
+    "dpi": 300,
+    "bleedMm": 3,
+    "widthPx": 2480,
+    "heightPx": 3508,
+    "background": "#000000"
+  },
+  "inputs": {
+    "photos": {
+      "min": 8,
+      "max": 8
+    },
+    "fields": [
+      {
+        "key": "name",
+        "label": "Name",
+        "type": "text",
+        "maxLen": 16,
+        "required": true,
+        "default": "MAHII"
+      },
+      {
+        "key": "heading",
+        "label": "Heading",
+        "type": "text",
+        "maxLen": 16,
+        "required": false,
+        "default": "HAPPY"
+      },
+      {
+        "key": "message",
+        "label": "Message",
+        "type": "text",
+        "maxLen": 200,
+        "required": false,
+        "default": "     May every day be happy\nand special,  just like you...\nadded another level of magic to\nmy life. Because of you, I grow"
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "p1",
+      "type": "photoSlot",
+      "label": "Photo 1",
+      "x": 1231,
+      "y": 573,
+      "w": 502,
+      "h": 634,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p2",
+      "type": "photoSlot",
+      "label": "Photo 2",
+      "x": 1762,
+      "y": 742,
+      "w": 455,
+      "h": 745,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p3",
+      "type": "photoSlot",
+      "label": "Photo 3",
+      "x": 1272,
+      "y": 1232,
+      "w": 460,
+      "h": 647,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p4",
+      "type": "photoSlot",
+      "label": "Photo 4",
+      "x": 1963,
+      "y": 1331,
+      "w": 447,
+      "h": 681,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p5",
+      "type": "photoSlot",
+      "label": "Photo 5",
+      "x": 1560,
+      "y": 1564,
+      "w": 421,
+      "h": 783,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p6",
+      "type": "photoSlot",
+      "label": "Photo 6",
+      "x": 78,
+      "y": 1746,
+      "w": 582,
+      "h": 794,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p7",
+      "type": "photoSlot",
+      "label": "Photo 7",
+      "x": 685,
+      "y": 1826,
+      "w": 463,
+      "h": 691,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "p8",
+      "type": "photoSlot",
+      "label": "Photo 8",
+      "x": 1172,
+      "y": 1885,
+      "w": 455,
+      "h": 629,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 10,
+        "color": "#FFFFFF"
+      }
+    },
+    {
+      "id": "corner-flower",
+      "type": "image",
+      "label": "Corner flower",
+      "role": "sticker",
+      "src": "/templates/PF-000044/assets/corner-flower.png",
+      "x": 1528,
+      "y": 18,
+      "w": 940,
+      "h": 797,
+      "locked": true
+    },
+    {
+      "id": "bouquet-left",
+      "type": "image",
+      "label": "Left bouquet",
+      "role": "sticker",
+      "src": "/templates/PF-000044/assets/bouquet-left.png",
+      "x": 15,
+      "y": 2851,
+      "w": 776,
+      "h": 548,
+      "locked": true
+    },
+    {
+      "id": "bouquet-right",
+      "type": "image",
+      "label": "Right bouquet",
+      "role": "sticker",
+      "src": "/templates/PF-000044/assets/bouquet-right.png",
+      "x": 1654,
+      "y": 2846,
+      "w": 824,
+      "h": 561,
+      "locked": true
+    },
+    {
+      "id": "cal-title",
+      "type": "calendar",
+      "label": "Month",
+      "variant": "month",
+      "x": 15,
+      "y": 265.7,
+      "w": 1200,
+      "h": 180,
+      "titleAlign": "center",
+      "titleYearJoin": " - ",
+      "year": 2009,
+      "month": 10,
+      "highlightDay": 14,
+      "font": "Open Sans",
+      "titleFont": "Open Sans",
+      "titleWeight": 700,
+      "headerWeight": 400,
+      "weight": 400,
+      "color": "#FFFFFF",
+      "titleColor": "#FFFFFF",
+      "headerColor": "#FFFFFF",
+      "heartColor": "#D30E0E",
+      "highlightTextColor": "#FFFFFF",
+      "titleSizePx": 122,
+      "headerSizePx": 53.5,
+      "cellSizePx": 58
+    },
+    {
+      "id": "calendar",
+      "type": "calendar",
+      "label": "Calendar",
+      "variant": "grid",
+      "x": 117.2,
+      "y": 436.2,
+      "w": 1005.6,
+      "h": 570,
+      "showTitle": false,
+      "headerBandPx": 81.4,
+      "weekStart": "sunday",
+      "weekdayLabels": [
+        "Sun",
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "highlightStyle": "circle",
+      "highlightSizePx": 112,
+      "year": 2009,
+      "month": 10,
+      "highlightDay": 14,
+      "font": "Open Sans",
+      "titleFont": "Open Sans",
+      "titleWeight": 700,
+      "headerWeight": 400,
+      "weight": 400,
+      "color": "#FFFFFF",
+      "titleColor": "#FFFFFF",
+      "headerColor": "#FFFFFF",
+      "heartColor": "#D30E0E",
+      "highlightTextColor": "#FFFFFF",
+      "titleSizePx": 122,
+      "headerSizePx": 53.5,
+      "cellSizePx": 58
+    },
+    {
+      "id": "message",
+      "type": "text",
+      "label": "Message",
+      "binds": "message",
+      "x": 42,
+      "y": 1110.6,
+      "w": 1200,
+      "font": "Shantell Sans",
+      "weight": 400,
+      "sizePx": 61.5,
+      "color": "#FFFFFF",
+      "align": "center",
+      "maxLines": 4,
+      "lineHeight": 1.351,
+      "letterSpacing": 0,
+      "stretchY": 1.27,
+      "autoFit": true
+    },
+    {
+      "id": "sunflower",
+      "type": "text",
+      "text": "🌻",
+      "x": 189.5,
+      "y": 1100,
+      "w": 160,
+      "font": "Shantell Sans",
+      "sizePx": 105,
+      "color": "#FFFFFF",
+      "align": "left",
+      "maxLines": 1,
+      "lineHeight": 1
+    },
+    {
+      "id": "hearts-emoji",
+      "type": "text",
+      "text": "💕",
+      "x": 1138.7,
+      "y": 1437,
+      "w": 160,
+      "font": "Shantell Sans",
+      "sizePx": 96,
+      "color": "#FFFFFF",
+      "align": "left",
+      "maxLines": 1,
+      "lineHeight": 1
+    },
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "binds": "heading",
+      "x": 885,
+      "y": 2606.6,
+      "w": 800,
+      "font": "Poppins",
+      "weight": 700,
+      "sizePx": 124,
+      "color": "#FEE232",
+      "align": "center",
+      "maxLines": 1,
+      "lineHeight": 1,
+      "letterSpacing": 0,
+      "autoFit": true
+    },
+    {
+      "id": "lettering",
+      "type": "image",
+      "label": "Birthday lettering",
+      "role": "sticker",
+      "src": "/templates/PF-000044/assets/birthday-lettering.png",
+      "x": 612,
+      "y": 2690,
+      "w": 1336,
+      "h": 490,
+      "locked": true
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Name",
+      "binds": "name",
+      "prefix": "❤️ ",
+      "suffix": " ❤️",
+      "affixScale": 0.885,
+      "x": 792,
+      "y": 3076,
+      "w": 900,
+      "font": "Nunito",
+      "weight": 800,
+      "sizePx": 147,
+      "color": "#FFFFFF",
+      "align": "center",
+      "maxLines": 1,
+      "lineHeight": 1,
+      "letterSpacing": -12,
+      "autoFit": true
+    }
+  ]
+}

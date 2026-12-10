@@ -157,6 +157,9 @@ const FONT_FAMILIES = [
   "Yellowtail",
   "Josefin Sans",
   "Allison",
+  "Open Sans",
+  "Shantell Sans",
+  "Nunito",
 ];
 
 function useFontsReady() {
@@ -1031,7 +1034,11 @@ function layerText(layer: TextLayer, fieldValues: Record<string, string>) {
       .filter((line) => line !== null)
       .join("\n");
   }
-  return layer.binds ? fieldValues[layer.binds] ?? "" : layer.text ?? "";
+  if (layer.binds) {
+    const value = fieldValues[layer.binds] ?? "";
+    return value.trim() ? `${layer.prefix}${value}${layer.suffix}` : value;
+  }
+  return layer.text ?? "";
 }
 
 function TextNode({ layer, text }: { layer: TextLayer; text: string }) {
@@ -1052,6 +1059,7 @@ function TextNode({ layer, text }: { layer: TextLayer; text: string }) {
       wrap={layer.maxLines > 1 ? "word" : "none"}
       ellipsis
       rotation={layer.rotation}
+      scaleY={layer.stretchY}
       opacity={layer.opacity}
       // Konva multiplies shadowBlur by the absolute scale, so the halo keeps
       // its proportions in the small preview and the full-res export alike.
@@ -1060,6 +1068,66 @@ function TextNode({ layer, text }: { layer: TextLayer; text: string }) {
       shadowBlur={layer.glow?.blur}
       shadowOpacity={layer.glow?.opacity}
     />
+  );
+}
+
+// A one-line bound text whose prefix/suffix are drawn at their own size
+// (`affixScale`) — e.g. ❤️ either side of a name. The three runs are
+// measured, fitted and aligned within the layer box as one line, and each
+// affix is centred on the text's line box.
+function AffixedTextNode({ layer, value }: { layer: TextLayer; value: string }) {
+  const style = konvaFontStyle(layer.weight, layer.italic);
+  const { size, prefixW, valueW, totalW } = useMemo(() => {
+    const ctx = typeof document !== "undefined" ? document.createElement("canvas").getContext("2d") : null;
+    // Konva adds letterSpacing between characters, so a run is one gap short.
+    const measure = (s: string, px: number, spacing: number) => {
+      if (!s) return 0;
+      if (!ctx) return s.length * px * 0.6;
+      ctx.font = `${style} ${px}px "${layer.font}"`;
+      return ctx.measureText(s).width + spacing * (s.length - 1);
+    };
+    const runs = (px: number) => {
+      const p = measure(layer.prefix, px * layer.affixScale, 0);
+      const v = measure(value, px, layer.letterSpacing);
+      const s = measure(layer.suffix, px * layer.affixScale, 0);
+      return { size: px, prefixW: p, valueW: v, totalW: p + v + s };
+    };
+    let px = layer.sizePx;
+    if (layer.autoFit) {
+      while (px > layer.sizePx * 0.6 && runs(px).totalW > layer.w) px -= 4;
+    }
+    return runs(px);
+  }, [layer, value, style]);
+
+  const startX = layer.align === "left" ? 0 : layer.align === "right" ? layer.w - totalW : (layer.w - totalW) / 2;
+  const affixSize = size * layer.affixScale;
+  const affixY = ((size - affixSize) * layer.lineHeight) / 2;
+  const shared = {
+    fontFamily: layer.font,
+    fontStyle: style,
+    fill: layer.color,
+    lineHeight: layer.lineHeight,
+    wrap: "none" as const,
+    shadowEnabled: !!layer.glow,
+    shadowColor: layer.glow?.color,
+    shadowBlur: layer.glow?.blur,
+    shadowOpacity: layer.glow?.opacity,
+  };
+  return (
+    <Group x={layer.x} y={layer.y} rotation={layer.rotation} scaleY={layer.stretchY} opacity={layer.opacity}>
+      {layer.prefix && <KonvaText {...shared} x={startX} y={affixY} text={layer.prefix} fontSize={affixSize} />}
+      <KonvaText
+        {...shared}
+        x={startX + prefixW}
+        y={0}
+        text={value}
+        fontSize={size}
+        letterSpacing={layer.letterSpacing}
+      />
+      {layer.suffix && (
+        <KonvaText {...shared} x={startX + prefixW + valueW} y={affixY} text={layer.suffix} fontSize={affixSize} />
+      )}
+    </Group>
   );
 }
 
@@ -1160,11 +1228,17 @@ function CalendarNode({ layer }: { layer: CalendarLayer }) {
   const dayLabel = (d: number) => (layer.zeroPad ? String(d).padStart(2, "0") : String(d));
   const monthName = layer.titleAbbrev ? MONTH_NAMES_SHORT[layer.month - 1] : MONTH_NAMES[layer.month - 1];
   const rawTitle = layer.title ?? monthName;
-  const title = layer.titleUppercase
+  const casedTitle = layer.titleUppercase
     ? rawTitle.toUpperCase()
     : layer.titleLowercase
       ? rawTitle.toLowerCase()
       : rawTitle;
+  // The tear-off "day" card keeps the bare month; the grid and month labels
+  // can carry the year inline ("October - 2009").
+  const title =
+    layer.titleYearJoin !== undefined && layer.variant !== "day"
+      ? `${casedTitle}${layer.titleYearJoin}${layer.year}`
+      : casedTitle;
 
   // Tear-off day card: month label band on top, large day number below.
   if (layer.variant === "day") {
@@ -1428,6 +1502,10 @@ export default function TemplateCanvas({
           onCropChange={onPhotoCropChange}
         />
       );
+    }
+    if (layer.binds && layer.affixScale !== 1 && layer.maxLines === 1 && (layer.prefix || layer.suffix)) {
+      const value = fieldValues[layer.binds] ?? "";
+      if (value.trim()) return <AffixedTextNode layer={layer} value={value} />;
     }
     const text = layerText(layer, fieldValues);
     return <TextNode layer={layer} text={text} />;

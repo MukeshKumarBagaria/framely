@@ -166,6 +166,10 @@ export const FONT_CHOICES: { value: string; label: string }[] = [
   { value: "Yellowtail", label: "Yellowtail (retro script)" },
   { value: "Josefin Sans", label: "Josefin Sans (geometric sans)" },
   { value: "Allison", label: "Allison (signature script)" },
+  { value: "Open Sans", label: "Open Sans (clean sans)" },
+  // Only the 500/700 faces are loaded, so its regular weight draws medium.
+  { value: "Shantell Sans", label: "Shantell Sans (casual hand)" },
+  { value: "Nunito", label: "Nunito (rounded sans)" },
 ];
 
 // The template's own font for each bound field, so the picker opens on the real

@@ -131,6 +131,14 @@ export const textLayerSchema = layerCommon
       .min(1)
       .max(12)
       .optional(),
+    // Fixed text set around a bound field's value (e.g. "❤️" either side of a
+    // name), so the customer only types the name and the decoration stays.
+    // Left out along with the value when the field is empty.
+    prefix: z.string().max(16).default(""),
+    suffix: z.string().max(16).default(""),
+    // One-line layers only: draw the prefix/suffix at this multiple of the
+    // text size, since emoji rarely come out the size a design wants them.
+    affixScale: z.number().min(0.5).max(3).default(1),
     font: z.string(),
     weight: z.number().min(100).max(900).default(400),
     sizePx: z.number().min(24).max(600),
@@ -143,8 +151,13 @@ export const textLayerSchema = layerCommon
     // Up to 3 for airy, widely spaced message blocks (e.g. a short note set
     // in a small comic hand with a line every ~2× its size).
     lineHeight: z.number().min(0.8).max(3).default(1.2),
-    letterSpacing: z.number().min(-5).max(50).default(0),
+    // Negative down to -30 so large display words can be set as tightly as a
+    // designer's tracked-in lettering.
+    letterSpacing: z.number().min(-30).max(50).default(0),
     autoFit: z.boolean().default(false),
+    // Vertical stretch of the whole block (glyphs and line pitch alike), for
+    // lettering a designer pulled taller than the font's own proportions.
+    stretchY: z.number().min(0.5).max(2).default(1),
     italic: z.boolean().default(false),
     // Soft halo behind the glyphs (a canvas shadow with no offset) — the
     // glowing-headline look on dark designs. `blur` is in px at this doc's
@@ -222,6 +235,10 @@ export const calendarLayerSchema = layerCommon.extend({
   titleLowercase: z.boolean().default(false),
   // Slant the month label (and the year beside it) — e.g. a bold italic "April".
   titleItalic: z.boolean().default(false),
+  // "grid"/"month": put the year on the month label itself, joined by this
+  // string — " - " gives "October - 2009" as one centred title. Reads `year`,
+  // so the date-of-birth picker updates it.
+  titleYearJoin: z.string().max(8).optional(),
   // "grid" only: print dates as two digits ("01", "02" … "09"), the way many
   // printed calendars set them.
   zeroPad: z.boolean().default(false),
