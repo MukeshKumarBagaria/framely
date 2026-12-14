@@ -160,6 +160,8 @@ const FONT_FAMILIES = [
   "Open Sans",
   "Shantell Sans",
   "Nunito",
+  "Charm",
+  "Cookie",
 ];
 
 function useFontsReady() {
@@ -907,6 +909,14 @@ function ShapeNode({ layer }: { layer: ShapeLayer }) {
   const strokeWidth = layer.stroke?.width;
   const dash = layer.stroke?.dash;
   const gradient = gradientProps(layer);
+  // Konva scales shadowBlur with the stage, so the halo keeps its proportions
+  // in the preview and the full-res export alike.
+  const glow = {
+    shadowEnabled: !!layer.glow,
+    shadowColor: layer.glow?.color,
+    shadowBlur: layer.glow?.blur,
+    shadowOpacity: layer.glow?.opacity,
+  };
 
   if (layer.kind === "rect") {
     return (
@@ -923,6 +933,7 @@ function ShapeNode({ layer }: { layer: ShapeLayer }) {
         stroke={stroke}
         strokeWidth={strokeWidth}
         dash={dash}
+        {...glow}
       />
     );
   }
@@ -945,6 +956,7 @@ function ShapeNode({ layer }: { layer: ShapeLayer }) {
         stroke={stroke}
         strokeWidth={strokeWidth}
         dash={dash}
+        {...glow}
       />
     );
   }
@@ -961,6 +973,7 @@ function ShapeNode({ layer }: { layer: ShapeLayer }) {
         stroke={stroke}
         strokeWidth={strokeWidth}
         dash={dash}
+        {...glow}
       />
     );
   }
@@ -973,6 +986,7 @@ function ShapeNode({ layer }: { layer: ShapeLayer }) {
       stroke={stroke}
       strokeWidth={strokeWidth ?? 2}
       dash={dash}
+      {...glow}
     />
   );
 }

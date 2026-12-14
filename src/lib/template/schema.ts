@@ -202,6 +202,15 @@ export const shapeLayerSchema = layerCommon.extend({
       dash: z.array(z.number()).optional(),
     })
     .optional(),
+  // Soft halo around the shape (a canvas shadow with no offset) — e.g. a
+  // glowing neon rule. Same meaning as the text layer's `glow`.
+  glow: z
+    .object({
+      color: hexColor,
+      blur: z.number().min(0).max(300),
+      opacity: z.number().min(0).max(1).default(1),
+    })
+    .optional(),
 });
 
 // A month calendar laid out on a 7-column grid within [w × h]. The renderer

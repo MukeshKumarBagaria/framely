@@ -1,0 +1,599 @@
+{
+  "schema": 1,
+  "meta": {
+    "name": "PF-000045",
+    "occasion": [
+      "birthday",
+      "friend",
+      "girlfriend",
+      "wife",
+      "sister"
+    ]
+  },
+  "canvas": {
+    "widthMm": 210,
+    "heightMm": 297,
+    "dpi": 300,
+    "bleedMm": 3,
+    "widthPx": 2480,
+    "heightPx": 3508,
+    "background": "#000000"
+  },
+  "inputs": {
+    "photos": {
+      "min": 15,
+      "max": 15
+    },
+    "fields": [
+      {
+        "key": "name",
+        "label": "Name",
+        "type": "text",
+        "maxLen": 16,
+        "required": true,
+        "default": "Anjali"
+      },
+      {
+        "key": "heading",
+        "label": "Heading",
+        "type": "text",
+        "maxLen": 24,
+        "required": false,
+        "default": "Happy Birthday"
+      },
+      {
+        "key": "message",
+        "label": "Message",
+        "type": "text",
+        "maxLen": 300,
+        "required": false,
+        "default": "“ Wishing you a fantastic day filled with\nlove, laughter, and all the things that\nmake you smile 😊🎁🎈\n\nMay this year brings you even more\nhappiness and unforgettable memories!"
+      },
+      {
+        "key": "footer",
+        "label": "Footer",
+        "type": "text",
+        "maxLen": 32,
+        "required": false,
+        "default": "Happy Faces By Anjali"
+      }
+    ]
+  },
+  "layers": [
+    {
+      "id": "confetti-top",
+      "type": "image",
+      "label": "Top confetti",
+      "role": "overlay",
+      "src": "/templates/PF-000045/assets/confetti-top.png",
+      "x": 21.7,
+      "y": 8,
+      "w": 2437.8,
+      "h": 255.8,
+      "locked": true
+    },
+    {
+      "id": "confetti-bottom",
+      "type": "image",
+      "label": "Bottom sparkles",
+      "role": "overlay",
+      "src": "/templates/PF-000045/assets/bokeh-bottom.png",
+      "x": 20.6,
+      "y": 3231.6,
+      "w": 2446.9,
+      "h": 285.5,
+      "locked": true
+    },
+    {
+      "id": "stars-hearts",
+      "type": "image",
+      "label": "Stars and hearts",
+      "role": "overlay",
+      "src": "/templates/PF-000045/assets/stars-hearts.png",
+      "x": 0,
+      "y": 0,
+      "w": 2480,
+      "h": 3508,
+      "locked": true
+    },
+    {
+      "id": "panda",
+      "type": "image",
+      "label": "Panda and gold branch",
+      "role": "sticker",
+      "src": "/templates/PF-000045/assets/panda-floral.png",
+      "x": 1620.5,
+      "y": 101.9,
+      "w": 687.1,
+      "h": 512.6,
+      "locked": true
+    },
+    {
+      "id": "gift-box",
+      "type": "image",
+      "label": "Gift box",
+      "role": "sticker",
+      "src": "/templates/PF-000045/assets/gift-box.png",
+      "x": 1782.9,
+      "y": 931.3,
+      "w": 182.3,
+      "h": 206.8,
+      "locked": true
+    },
+    {
+      "id": "cake",
+      "type": "image",
+      "label": "Cake line art",
+      "role": "sticker",
+      "src": "/templates/PF-000045/assets/cake.png",
+      "x": 2030,
+      "y": 1210.9,
+      "w": 321.6,
+      "h": 397.9,
+      "locked": true
+    },
+    {
+      "id": "balloons-top",
+      "type": "image",
+      "label": "Balloon bouquet",
+      "role": "sticker",
+      "src": "/templates/PF-000045/assets/balloons-green.png",
+      "x": 284.8,
+      "y": 905.7,
+      "w": 342.1,
+      "h": 507,
+      "locked": true
+    },
+    {
+      "id": "balloons-gifts",
+      "type": "image",
+      "label": "Balloons and gifts",
+      "role": "sticker",
+      "src": "/templates/PF-000045/assets/balloons-gifts.png",
+      "x": 289,
+      "y": 2609.3,
+      "w": 394.1,
+      "h": 681.7,
+      "locked": true
+    },
+    {
+      "id": "gift-trio",
+      "type": "image",
+      "label": "Gift boxes line art",
+      "role": "sticker",
+      "src": "/templates/PF-000045/assets/gift-trio.png",
+      "x": 1038.8,
+      "y": 2574.3,
+      "w": 253.6,
+      "h": 239.5,
+      "locked": true
+    },
+    {
+      "id": "p1",
+      "type": "photoSlot",
+      "label": "Photo 1",
+      "x": 1102,
+      "y": 719.9,
+      "w": 280.7,
+      "h": 439.6,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p2",
+      "type": "photoSlot",
+      "label": "Photo 2",
+      "x": 1416.6,
+      "y": 717.8,
+      "w": 281,
+      "h": 438.2,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p3",
+      "type": "photoSlot",
+      "label": "Photo 3",
+      "x": 2018.6,
+      "y": 717.8,
+      "w": 282.3,
+      "h": 441.7,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p4",
+      "type": "photoSlot",
+      "label": "Photo 4",
+      "x": 1413.6,
+      "y": 1189.7,
+      "w": 284.7,
+      "h": 439.3,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p5",
+      "type": "photoSlot",
+      "label": "Photo 5",
+      "x": 1731.5,
+      "y": 1189.3,
+      "w": 283,
+      "h": 438.6,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p6",
+      "type": "photoSlot",
+      "label": "Photo 6",
+      "x": 1413.6,
+      "y": 1666.5,
+      "w": 283.3,
+      "h": 435.8,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p7",
+      "type": "photoSlot",
+      "label": "Photo 7",
+      "x": 1730.9,
+      "y": 1660.6,
+      "w": 283.3,
+      "h": 437.5,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p8",
+      "type": "photoSlot",
+      "label": "Photo 8",
+      "x": 2048.8,
+      "y": 1657.1,
+      "w": 283.7,
+      "h": 441,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p9",
+      "type": "photoSlot",
+      "label": "Photo 9",
+      "x": 1360.1,
+      "y": 2137.8,
+      "w": 350.1,
+      "h": 538.7,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p10",
+      "type": "photoSlot",
+      "label": "Photo 10",
+      "x": 1731.2,
+      "y": 2136.4,
+      "w": 284.7,
+      "h": 440.3,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p11",
+      "type": "photoSlot",
+      "label": "Photo 11",
+      "x": 2042.2,
+      "y": 2136.4,
+      "w": 284,
+      "h": 439.6,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p12",
+      "type": "photoSlot",
+      "label": "Photo 12",
+      "x": 667.4,
+      "y": 2937,
+      "w": 302.9,
+      "h": 322.3,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p13",
+      "type": "photoSlot",
+      "label": "Photo 13",
+      "x": 1018.6,
+      "y": 2842.9,
+      "w": 269.1,
+      "h": 416.9,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p14",
+      "type": "photoSlot",
+      "label": "Photo 14",
+      "x": 1325.2,
+      "y": 2714.4,
+      "w": 353.8,
+      "h": 548.5,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "p15",
+      "type": "photoSlot",
+      "label": "Photo 15",
+      "x": 1730.9,
+      "y": 2630.7,
+      "w": 599.9,
+      "h": 633.6,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "border": {
+        "width": 12,
+        "color": "#C4A876"
+      }
+    },
+    {
+      "id": "cal-month",
+      "type": "calendar",
+      "label": "Month",
+      "variant": "month",
+      "x": 248.8,
+      "y": 148.4,
+      "w": 800,
+      "h": 260,
+      "titleAlign": "center",
+      "year": 2025,
+      "month": 7,
+      "highlightDay": 25,
+      "font": "Charm",
+      "titleFont": "Charm",
+      "titleWeight": 400,
+      "headerWeight": 800,
+      "weight": 700,
+      "color": "#FFFFFF",
+      "titleColor": "#FFFFFF",
+      "headerColor": "#FFFFFF",
+      "heartColor": "#D8212E",
+      "highlightTextColor": "#FFFFFF",
+      "titleSizePx": 143,
+      "headerSizePx": 53,
+      "cellSizePx": 58
+    },
+    {
+      "id": "cal-line-glow",
+      "type": "image",
+      "label": "Line glow",
+      "role": "overlay",
+      "src": "/templates/PF-000045/assets/line-glow.png",
+      "x": 173.1,
+      "y": 79.6,
+      "w": 951.1,
+      "h": 485,
+      "opacity": 0.85,
+      "locked": true
+    },
+    {
+      "id": "cal-line",
+      "type": "shape",
+      "label": "Glowing line",
+      "kind": "rect",
+      "x": 277.7,
+      "y": 314.6,
+      "w": 741.8,
+      "h": 15,
+      "cornerRadius": 7.5,
+      "fill": "#FFFFFF",
+      "glow": {
+        "color": "#FFFFFF",
+        "blur": 24,
+        "opacity": 1
+      },
+      "locked": true
+    },
+    {
+      "id": "calendar",
+      "type": "calendar",
+      "label": "Calendar",
+      "variant": "grid",
+      "x": 260,
+      "y": 352.9,
+      "w": 806.3,
+      "h": 527.1,
+      "showTitle": false,
+      "headerBandPx": 77.2,
+      "weekStart": "sunday",
+      "weekdayLabels": [
+        "Su",
+        "Mo",
+        "Tu",
+        "We",
+        "Th",
+        "Fr",
+        "Sa"
+      ],
+      "headerFont": "Montserrat",
+      "sundayColor": "#ECCBC7",
+      "sundayHeaderOnly": true,
+      "highlightStyle": "heartOutline",
+      "highlightSizePx": 110,
+      "year": 2025,
+      "month": 7,
+      "highlightDay": 25,
+      "font": "Charm",
+      "titleFont": "Charm",
+      "titleWeight": 400,
+      "headerWeight": 800,
+      "weight": 700,
+      "color": "#FFFFFF",
+      "titleColor": "#FFFFFF",
+      "headerColor": "#FFFFFF",
+      "heartColor": "#D8212E",
+      "highlightTextColor": "#FFFFFF",
+      "titleSizePx": 143,
+      "headerSizePx": 53,
+      "cellSizePx": 58
+    },
+    {
+      "id": "heading",
+      "type": "text",
+      "label": "Heading",
+      "binds": "heading",
+      "x": 39.8,
+      "y": 1350.8,
+      "w": 1200,
+      "font": "Cookie",
+      "weight": 400,
+      "sizePx": 153,
+      "color": "#EBEAF3",
+      "align": "center",
+      "maxLines": 1,
+      "lineHeight": 1,
+      "stretchY": 1.5,
+      "autoFit": true,
+      "glow": {
+        "color": "#EBEAF3",
+        "blur": 3,
+        "opacity": 1
+      }
+    },
+    {
+      "id": "message",
+      "type": "text",
+      "label": "Message",
+      "binds": "message",
+      "x": 62.9,
+      "y": 1611.7,
+      "w": 1300,
+      "font": "Charm",
+      "weight": 700,
+      "sizePx": 70.5,
+      "color": "#FFFFFF",
+      "align": "center",
+      "maxLines": 7,
+      "lineHeight": 1.44,
+      "autoFit": true
+    },
+    {
+      "id": "name",
+      "type": "text",
+      "label": "Name",
+      "binds": "name",
+      "x": 131.4,
+      "y": 2356.6,
+      "w": 900,
+      "font": "Charm",
+      "weight": 700,
+      "sizePx": 154,
+      "color": "#FFFFFF",
+      "align": "center",
+      "maxLines": 1,
+      "lineHeight": 1,
+      "autoFit": true
+    },
+    {
+      "id": "footer",
+      "type": "text",
+      "label": "Footer",
+      "binds": "footer",
+      "x": 799.3,
+      "y": 3375.9,
+      "w": 1000,
+      "font": "Open Sans",
+      "weight": 700,
+      "sizePx": 51,
+      "color": "#FFFFFF",
+      "align": "center",
+      "maxLines": 1,
+      "lineHeight": 1,
+      "autoFit": true
+    },
+    {
+      "id": "crown",
+      "type": "image",
+      "label": "Crown",
+      "role": "sticker",
+      "src": "/templates/PF-000045/assets/crown.png",
+      "x": 1452.9,
+      "y": 3313.1,
+      "w": 108.1,
+      "h": 53.3,
+      "locked": true
+    }
+  ]
+}

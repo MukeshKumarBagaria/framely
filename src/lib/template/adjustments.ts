@@ -170,6 +170,8 @@ export const FONT_CHOICES: { value: string; label: string }[] = [
   // Only the 500/700 faces are loaded, so its regular weight draws medium.
   { value: "Shantell Sans", label: "Shantell Sans (casual hand)" },
   { value: "Nunito", label: "Nunito (rounded sans)" },
+  { value: "Charm", label: "Charm (calligraphic hand)" },
+  { value: "Cookie", label: "Cookie (condensed script)" },
 ];
 
 // The template's own font for each bound field, so the picker opens on the real
