@@ -248,6 +248,9 @@ export const calendarLayerSchema = layerCommon.extend({
   // string — " - " gives "October - 2009" as one centred title. Reads `year`,
   // so the date-of-birth picker updates it.
   titleYearJoin: z.string().max(8).optional(),
+  // Tracking for the month label, in px at this doc's resolution — the airy
+  // "S E P T E M B E R" spacing printed calendars set their month name in.
+  titleLetterSpacing: z.number().min(-30).max(80).default(0),
   // "grid" only: print dates as two digits ("01", "02" … "09"), the way many
   // printed calendars set them.
   zeroPad: z.boolean().default(false),
@@ -264,6 +267,10 @@ export const calendarLayerSchema = layerCommon.extend({
   //   "heartOutline" — a hollow, softly glowing heart (a neon sign) around the
   //                  date number, which keeps its normal colour
   highlightStyle: z.enum(["heart", "heartDay", "circle", "ring", "heartShape", "heartOutline"]).default("heart"),
+  // Draw the date number on top of the marker. Turn it off for a design whose
+  // marker stands in for the date (a bare heart on the day, no number) —
+  // "heart" already replaces the number, so this only affects the others.
+  highlightShowDate: z.boolean().default(true),
   // "grid" only: which day the week's first column is. A Monday start puts
   // Sunday in the last column (weekdayLabels must be ordered to match), and
   // sundayColor follows it there.
@@ -275,6 +282,10 @@ export const calendarLayerSchema = layerCommon.extend({
   // wider than a two-digit date. Setting it opts into a marker box of its own,
   // so the heart can be drawn larger than the row it sits in.
   highlightSizePx: z.number().positive().optional(),
+  // Nudge the marker down (or up) from the cell's centre, in px. A heart typed
+  // into a cell as an emoji sits on the baseline rather than centred, so a
+  // design can carry it lower than the date numbers around it.
+  highlightOffsetY: z.number().min(-200).max(200).default(0),
   // "grid" only: alignment of the month label above the grid.
   titleAlign: z.enum(["left", "center", "right"]).default("center"),
   // "grid" only: also draw the four-digit year on the title line, at the

@@ -1302,6 +1302,7 @@ function CalendarNode({ layer }: { layer: CalendarLayer }) {
           fontFamily={layer.titleFont}
           fontStyle={konvaFontStyle(layer.titleWeight, layer.titleItalic)}
           fontSize={layer.titleSizePx}
+          letterSpacing={layer.titleLetterSpacing}
           fill={layer.titleColor}
         />
       </Group>
@@ -1315,12 +1316,15 @@ function CalendarNode({ layer }: { layer: CalendarLayer }) {
   const rowH = gridH / Math.max(rowsUsed, 1);
   // An explicit highlightSizePx opts out of the row clamp — see the schema note.
   const markerBase = layer.highlightSizePx ?? fitMarkerSize(layer.cellSizePx * 1.9, colW, rowH);
+  // Marker centre within its cell — `highlightOffsetY` carries it off the
+  // cell's middle for designs whose heart sits lower than the date numbers.
+  const markerCy = rowH / 2 + layer.highlightOffsetY;
   // Box the heart glyph is drawn in, in cell-local coordinates. Clamped to the
   // cell by default; an authored size gets its own oversized box centred on the
   // cell so Konva doesn't drop a glyph taller than the row.
   const markerBox = layer.highlightSizePx
-    ? { x: colW / 2 - markerBase, y: rowH / 2 - markerBase * 0.75, w: markerBase * 2, h: markerBase * 1.5 }
-    : { x: 0, y: 0, w: colW, h: rowH };
+    ? { x: colW / 2 - markerBase, y: markerCy - markerBase * 0.75, w: markerBase * 2, h: markerBase * 1.5 }
+    : { x: 0, y: layer.highlightOffsetY, w: colW, h: rowH };
 
   const cells: React.ReactNode[] = [];
   if (layer.showLeadingDays) {
@@ -1379,13 +1383,13 @@ function CalendarNode({ layer }: { layer: CalendarLayer }) {
               fill={layer.heartColor}
             />
           ) : layer.highlightStyle === "heartShape" ? (
-            <HeartMarker cx={colW / 2} cy={rowH / 2} width={markerSize} color={layer.heartColor} />
+            <HeartMarker cx={colW / 2} cy={markerCy} width={markerSize} color={layer.heartColor} />
           ) : layer.highlightStyle === "heartOutline" ? (
-            <HeartOutlineMarker cx={colW / 2} cy={rowH / 2} width={markerSize} color={layer.heartColor} />
+            <HeartOutlineMarker cx={colW / 2} cy={markerCy} width={markerSize} color={layer.heartColor} />
           ) : (
             <Ellipse
               x={colW / 2}
-              y={rowH / 2}
+              y={markerCy}
               radiusX={markerSize / 2}
               radiusY={markerSize / 2}
               fill={isRing ? undefined : layer.heartColor}
@@ -1393,17 +1397,19 @@ function CalendarNode({ layer }: { layer: CalendarLayer }) {
               strokeWidth={isRing ? Math.max(3, layer.cellSizePx * 0.09) : undefined}
             />
           )}
-          <KonvaText
-            width={colW}
-            height={rowH}
-            align="center"
-            verticalAlign="middle"
-            text={dayLabel(d)}
-            fontFamily={layer.font}
-            fontStyle={konvaFontStyle(layer.weight, false)}
-            fontSize={layer.cellSizePx}
-            fill={isRing ? dateColor : layer.highlightTextColor}
-          />
+          {layer.highlightShowDate && (
+            <KonvaText
+              width={colW}
+              height={rowH}
+              align="center"
+              verticalAlign="middle"
+              text={dayLabel(d)}
+              fontFamily={layer.font}
+              fontStyle={konvaFontStyle(layer.weight, false)}
+              fontSize={layer.cellSizePx}
+              fill={isRing ? dateColor : layer.highlightTextColor}
+            />
+          )}
         </Group>
       );
       continue;
@@ -1440,6 +1446,7 @@ function CalendarNode({ layer }: { layer: CalendarLayer }) {
           fontFamily={layer.titleFont}
           fontStyle={konvaFontStyle(layer.titleWeight, layer.titleItalic)}
           fontSize={layer.titleSizePx}
+          letterSpacing={layer.titleLetterSpacing}
           fill={layer.titleColor}
         />
       )}
