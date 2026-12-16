@@ -34,14 +34,6 @@
         "default": "Sarkani"
       },
       {
-        "key": "heading",
-        "label": "Heading",
-        "type": "text",
-        "maxLen": 24,
-        "required": false,
-        "default": "Happy Birthday"
-      },
-      {
         "key": "message",
         "label": "Message",
         "type": "text",
@@ -239,26 +231,16 @@
       "autoFit": true
     },
     {
-      "id": "heading",
-      "type": "text",
-      "label": "Heading",
-      "binds": "heading",
-      "x": 173,
-      "y": 4259,
-      "w": 1800,
-      "font": "Hurricane",
-      "weight": 400,
-      "sizePx": 333,
-      "color": "#F4E7C8",
-      "align": "center",
-      "maxLines": 1,
-      "lineHeight": 1,
-      "autoFit": true,
-      "glow": {
-        "color": "#F4E7C8",
-        "blur": 14,
-        "opacity": 0.55
-      }
+      "id": "heading-art",
+      "type": "image",
+      "label": "Happy Birthday lettering",
+      "role": "sticker",
+      "src": "/templates/PF-000046/assets/happy-birthday.png",
+      "x": 289,
+      "y": 4250,
+      "w": 1607,
+      "h": 499,
+      "locked": true
     },
     {
       "id": "name",
