@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "meta": {
+    "name": "PF-000047",
+    "occasion": [
+      "birthday",
+      "boyfriend",
+      "husband",
+      "friend",
+      "brother"
+    ]
+  },
+  "canvas": {
+    "widthMm": 304.8,
+    "heightMm": 457.2,
+    "dpi": 300,
+    "bleedMm": 3,
+    "widthPx": 3600,
+    "heightPx": 5400,
+    "background": "#000000"
+  },
+  "inputs": {
+    "photos": {
+      "min": 9,
+      "max": 9
+    },
+    "fields": []
+  },
+  "layers": [
+    {
+      "id": "p1",
+      "type": "photoSlot",
+      "label": "Photo 1",
+      "x": 0,
+      "y": 0,
+      "w": 1260,
+      "h": 1644,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces"
+    },
+    {
+      "id": "p2",
+      "type": "photoSlot",
+      "label": "Photo 2",
+      "x": 1260,
+      "y": 0,
+      "w": 1236,
+      "h": 1584,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces"
+    },
+    {
+      "id": "p3",
+      "type": "photoSlot",
+      "label": "Photo 3",
+      "x": 2496,
+      "y": 0,
+      "w": 1104,
+      "h": 1584,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces"
+    },
+    {
+      "id": "p4",
+      "type": "photoSlot",
+      "label": "Photo 4",
+      "x": 0,
+      "y": 1644,
+      "w": 1296,
+      "h": 2256,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces"
+    },
+    {
+      "id": "p5",
+      "type": "photoSlot",
+      "label": "Photo 5",
+      "x": 1296,
+      "y": 1584,
+      "w": 1128,
+      "h": 2316,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces"
+    },
+    {
+      "id": "p6",
+      "type": "photoSlot",
+      "label": "Photo 6",
+      "x": 2424,
+      "y": 1584,
+      "w": 1176,
+      "h": 2316,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces"
+    },
+    {
+      "id": "p7",
+      "type": "photoSlot",
+      "label": "Photo 7",
+      "x": 0,
+      "y": 3900,
+      "w": 3600,
+      "h": 1500,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces"
+    },
+    {
+      "id": "p8",
+      "type": "photoSlot",
+      "label": "Photo 8",
+      "x": 0,
+      "y": 4065,
+      "w": 915,
+      "h": 1335,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces"
+    },
+    {
+      "id": "heading-art",
+      "type": "image",
+      "label": "Happy Birthday lettering",
+      "role": "sticker",
+      "src": "/templates/PF-000047/assets/happy-birthday.png",
+      "x": 1747,
+      "y": 2823,
+      "w": 1705,
+      "h": 1125,
+      "locked": true
+    },
+    {
+      "id": "hero",
+      "type": "photoSlot",
+      "label": "Cut-out photo",
+      "x": 1950,
+      "y": 3090,
+      "w": 1650,
+      "h": 2310,
+      "shape": "rect",
+      "fit": "cover",
+      "focal": "faces",
+      "crop": {
+        "scale": 1,
+        "offsetX": 0,
+        "offsetY": -1
+      },
+      "cutout": {
+        "outlineWidth": 50,
+        "outlineColor": "#FFFFFF",
+        "fadeBottom": 0,
+        "placeholder": "/templates/PF-000047/assets/cutout-placeholder.png"
+      }
+    }
+  ]
+}
